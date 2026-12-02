@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b7a75">
+<title>Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ghee:#fbf7ec;--ink:#0e2a2e;--mut:#5f7a7d;--em:#0fa37f;--teal:#0b7a75;--sky:#4cc3f0;--gold:#e3b04b;--red:#e5383b;--card:#ffffffe6;--line:#e3ebe0;--sh:0 10px 30px -14px #0b7a7550}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fdfaf0,#eef6ec);min-height:100vh;padding-bottom:40px}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 90% -5%,#4cc3f055,transparent 40%),radial-gradient(circle at -5% 60%,#8fe8c655,transparent 40%),radial-gradient(circle at 100% 100%,#ffe6a366,transparent 35%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+.num{font-family:'Sora','Hind Siliguri',sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:980px;margin:auto;padding:0 14px}
+header{position:sticky;top:0;z-index:20;background:#fbf7ecd0;backdrop-filter:blur(16px);border-bottom:1px solid #0b7a7514}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;max-width:980px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 16px Sora,'Hind Siliguri'}
+.lg{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 14px Sora;background:linear-gradient(135deg,var(--teal),var(--em) 60%,var(--sky));box-shadow:0 6px 16px -4px #0fa37f80}
+.out{background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 14px;font-weight:600;font-size:13px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 14px;max-width:980px;margin:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:9px 16px;font-weight:600;font-size:14px;transition:.2s}
+.tabs button.on{background:linear-gradient(135deg,var(--teal),var(--em));color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px #0b7a75a0}
+h2{font:700 18px Sora,'Hind Siliguri';margin:6px 2px 12px}
+h3{font:700 15px 'Hind Siliguri';margin:0 0 8px}
+.box{background:var(--card);border:1px solid #fff;border-radius:20px;padding:15px;margin-bottom:13px;box-shadow:var(--sh)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:13px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.st{border-radius:20px;padding:15px;color:#fff;box-shadow:var(--sh);position:relative;overflow:hidden}
+.st:after{content:"";position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;background:#ffffff30}
+.st small{opacity:.9;font-size:12.5px}.st b{display:block;font:800 24px Sora;margin-top:4px}
+.s1{background:linear-gradient(135deg,#075e63,#0fa37f)}.s2{background:linear-gradient(135deg,#0a5f8f,#2aa9df)}.s3{background:linear-gradient(135deg,#9a6a00,#e3b04b)}.s4{background:linear-gradient(135deg,#a61e4d,#e5383b)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12.5px;font-weight:600;border-radius:20px;padding:3px 10px;background:#d6f6e7;color:#0a7a4d}
+.chip.low{background:#ffe1e1;color:#b42318}.chip.gray{background:#eaeff0;color:#51666a}.chip.warn{background:#fff0c9;color:#8a5a00}
+.btn{border-radius:12px;padding:9px 15px;font-weight:700;font-size:14px;background:linear-gradient(135deg,var(--teal),var(--em));color:#fff;box-shadow:0 8px 16px -8px #0b7a75b0}
+.btn.red{background:linear-gradient(135deg,#f0454a,#d62b32);box-shadow:0 8px 16px -8px #e5383b90}
+.btn.lt{background:#e7f6ff;color:#0b6ea2;box-shadow:none}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:10px}
+.btn:active{transform:scale(.96)}
+input,select,textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;outline:0;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 3px #0fa37f22}
+textarea{min-height:70px;resize:vertical;font-family:monospace;font-size:13px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+input[type=checkbox]{width:auto;accent-color:var(--em);transform:scale(1.2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.item{display:flex;gap:12px;align-items:flex-start}
+.th{width:62px;height:62px;border-radius:14px;flex:none;background:linear-gradient(135deg,#d9f7ee,#cfeefa);display:grid;place-items:center;font-size:26px;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
+.bnp{width:120px;height:62px;border-radius:12px;flex:none;background:linear-gradient(135deg,#075e63,#6fe0b5);overflow:hidden;display:grid;place-items:center;color:#fff;font-size:12px;text-align:center;padding:4px}
+.bnp img{width:100%;height:100%;object-fit:cover}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:13px}
+.key{font:600 13px monospace;background:#f0fcf7;border:1px dashed var(--em);border-radius:8px;padding:2px 8px;word-break:break-all}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;color:var(--mut);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid #eef3ec;vertical-align:top}
+.sc-x{overflow-x:auto}
+.sheet{position:fixed;inset:0;background:#0e2a2e90;backdrop-filter:blur(4px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sc{background:#fffdf6;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px;animation:up .3s ease both}
+@media(min-width:700px){.sheet{align-items:center}.sc{border-radius:26px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.prow{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:#fff}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.toast{position:fixed;top:76px;left:50%;transform:translate(-50%,-10px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:30px;font-size:14px;z-index:90;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login .box{max-width:380px;width:100%;padding:26px;text-align:center}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-weight:700;margin:14px 0}
+.err{color:#b42318;font-size:13.5px;margin-top:8px;min-height:18px}
+.empty{text-align:center;color:var(--mut);padding:28px 0}
+.sk{height:90px;border-radius:20px;background:linear-gradient(90deg,#ffffff80 25%,#ffffffd0 50%,#ffffff80 75%);background-size:200% 100%;animation:sm 1.2s infinite}
+@keyframes sm{to{background-position:-200% 0}}
+/* password manager */
+.kl{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px}
+.kr{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid #eef3ec;font-size:13.5px}
+.kr:last-child{border-bottom:0}
+.kn{width:38px;flex:none;color:var(--mut);font-weight:700;font-family:'Sora',sans-serif;font-size:12.5px}
+.kv{flex:1;min-width:0;word-break:break-all;font-family:monospace;font-size:13px}
+.kx{background:none;color:#b42318;font-size:17px;padding:0 6px;line-height:1}
+.pbox-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="login" class="login" hidden>
+ <div class="box">
+  <div class="lg" style="margin:0 auto 10px;width:54px;height:54px;font-size:18px">AD</div>
+  <h2 style="margin:0">অ্যাডমিন লগইন</h2>
+  <div class="mut" id="lmsg">শুধু অ্যাডমিন জিমেইল দিয়ে প্রবেশ করুন</div>
+  <button class="gbtn" id="gl"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.500c3.500 0 6.600 1.200 9.100 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.700c-.6 3-2.300 5.500-4.800 7.200l7.600 5.900c4.400-4.100 7-10.100 7-17.600z"/><path fill="#FBBC05" d="M10.500 28.700A14.500 14.500 0 0 1 9.500 24c0-1.600.3-3.200.9-4.700l-7.900-6.100A24 24 0 0 0 0 24c0 3.900.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Google দিয়ে লগইন</button>
+  <div class="mut">অথবা ইমেইল ও পাসওয়ার্ড</div>
+  <input id="le" type="email" placeholder="ইমেইল" style="margin-top:10px">
+  <input id="lp" type="password" placeholder="পাসওয়ার্ড" style="margin-top:8px">
+  <button class="btn" id="lb" style="width:100%;margin-top:12px;padding:12px">লগইন</button>
+  <div class="err" id="lerr"></div>
+  <button class="out" id="lo" hidden style="margin-top:8px">অন্য অ্যাকাউন্টে যান</button>
+ </div>
+</div>
+
+<div id="app" hidden>
+ <header><div class="hd"><div class="brand"><div class="lg" id="alogo">AD</div><span id="aname">Admin</span></div><button class="out" id="so">লগআউট</button></div>
+ <div class="tabs" id="tabs"></div></header>
+ <main class="wrap" id="view" style="padding-top:6px"></main>
+</div>
+
+<div class="sheet" id="sheet"><div class="sc" id="sc"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,deleteDoc,updateDoc,collection,getDocs,query,limit,runTransaction,increment,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyC_8lC3t09Rl_5rTHVYAzVKKyAuxUmhDIU",authDomain:"tttv-5f75e.firebaseapp.com",projectId:"tttv-5f75e",storageBucket:"tttv-5f75e.firebasestorage.app",messagingSenderId:"959108792013",appId:"1:959108792013:web:79834931a23cb505ed3384",measurementId:"G-YHT0NSCXSP"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}toast("কপি হয়েছে ✓")};
+window.cpy=copy;
+const dayLabel=d=>d>=30&&d%30==0?d/30+" মাস":(d<1?Math.round(d*24)+" ঘণ্টা":d+" দিন");
+const lbl=x=>x.label||dayLabel(x.days);
+const fmt=o=>{const t=o.createdAt?.toDate?.();return t?t.toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"-"};
+const sec=o=>o.createdAt?.seconds||0;
+const mName={wallet:"ওয়ালেট",bkash:"বিকাশ",nagad:"নগদ",rocket:"রকেট"};
+const stName={completed:["সম্পন্ন",""],pending:["পেন্ডিং","warn"],rejected:["বাতিল","low"]};
+const F={h:1/24,d:1,m:30};
+const unitTxt={h:"ঘণ্টা",d:"দিন",m:"মাস"};
+const toDays=(v,u)=>+(v*F[u]).toFixed(4);
+const pid=d=>"d"+String(d).replace(".","_");   // পাসওয়ার্ড পুলের ডকুমেন্ট আইডি
+
+const A={products:[],banners:[],orders:[],users:[],pools:[],settings:{}};
+const poolOf=d=>A.pools.find(p=>p.days===d);
+const cnt=d=>poolOf(d)?.keys?.length||0;
+let tab="dash",of="all",oq="",uq="";
+const TABS=[["dash","📊 ড্যাশবোর্ড"],["prod","📦 প্রোডাক্ট"],["pw","🔑 পাসওয়ার্ড ম্যানেজার"],["ord","🧾 অর্ডার"],["usr","👥 ইউজার"],["ban","🖼 ব্যানার"],["set","⚙️ সেটিংস"]];
+
+/* ---------- auth ---------- */
+onAuthStateChanged(auth,async u=>{
+  if(!u||u.isAnonymous){$("#app").hidden=true;$("#login").hidden=false;$("#lo").hidden=true;return}
+  try{await getDocs(query(collection(db,"orders"),limit(1)))}
+  catch{$("#app").hidden=true;$("#login").hidden=false;$("#lo").hidden=false;$("#lerr").textContent=(u.email||"এই অ্যাকাউন্ট")+" অ্যাডমিন হিসেবে অনুমোদিত নয়";return}
+  $("#login").hidden=true;$("#app").hidden=false;$("#lerr").textContent="";
+  await loadAll();await syncStock();renderTabs();render();
+});
+$("#gl").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$("#lerr").textContent="লগইন ব্যর্থ: "+(e.code||e.message)}};
+$("#lb").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("#le").value.trim(),$("#lp").value)}catch(e){$("#lerr").textContent="ইমেইল বা পাসওয়ার্ড ভুল"}};
+$("#so").onclick=()=>signOut(auth);$("#lo").onclick=()=>signOut(auth);
+
+/* ---------- data ---------- */
+const g=async c=>(await getDocs(collection(db,c))).docs.map(d=>({id:d.id,...d.data()}));
+async function loadAll(){
+  $("#view").innerHTML='<div class="sk"></div>';
+  const [p,b,o,u,s,k]=await Promise.all([g("products"),g("banners"),g("orders"),g("users"),getDoc(doc(db,"settings","site")),g("keypool").then(r=>{A.poolErr=false;return r}).catch(()=>{A.poolErr=true;return []})]);
+  A.products=p.sort((a,b)=>(a.order||0)-(b.order||0));A.banners=b.sort((a,b)=>(a.order||0)-(b.order||0));
+  A.orders=o.sort((a,b)=>sec(b)-sec(a));A.users=u;A.settings=s.exists()?s.data():{};
+  A.pools=k.map(x=>({...x,keys:x.keys||[]})).sort((a,b)=>a.days-b.days);
+  $("#aname").textContent=(A.settings.name||"Panel Galaxy Store")+" · Admin";
+}
+/* পাসওয়ার্ড ম্যানেজারের স্টক সংখ্যা প্রতিটি প্রোডাক্টের প্ল্যানে আপডেট রাখে */
+async function syncStock(){
+  if(A.poolErr)return;
+  for(const p of A.products){
+    let ch=false;
+    const plans=(p.plans||[]).map(x=>{const s=cnt(x.days);if(x.stock!==s)ch=true;return {...x,stock:s}});
+    if(ch){try{await updateDoc(doc(db,"products",p.id),{plans});p.plans=plans}catch(e){}}
+  }
+}
+function renderTabs(){$("#tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${tab==t[0]?"on":""}">${t[1]}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;renderTabs();render()})}
+function render(){({dash:vDash,prod:vProd,pw:vPw,ord:vOrd,usr:vUsr,ban:vBan,set:vSet})[tab]()}
+async function reload(){await loadAll();await syncStock();render()}
+
+/* ---------- sheet ---------- */
+const openSheet=h=>{$("#sc").innerHTML=h;$("#sheet").classList.add("on")};
+const closeSheet=()=>$("#sheet").classList.remove("on");
+$("#sheet").onclick=e=>{if(e.target.id=="sheet")closeSheet()};
+
+/* ---------- dashboard ---------- */
+function poolList(){
+  const m=new Map();
+  PRESET.forEach(([v,u])=>{const d=toDays(v,u);m.set(d,{id:pid(d),days:d,dv:v,du:u,label:v+" "+unitTxt[u],keys:[]})});
+  A.pools.forEach(p=>m.set(p.days,{...p,label:p.label||dayLabel(p.days)}));
+  return [...m.values()].sort((a,b)=>a.days-b.days);
+}
+function vDash(){
+  const done=A.orders.filter(o=>o.status=="completed");
+  const rev=done.reduce((s,o)=>s+(+o.price||0),0),profit=done.reduce((s,o)=>s+(+o.price||0)-(+o.cost||0),0);
+  const buyers=new Set(done.map(o=>o.uid)).size,pend=A.orders.filter(o=>o.status=="pending").length;
+  const keys=A.pools.reduce((s,p)=>s+p.keys.length,0);
+  $("#view").innerHTML=`
+  <div class="stats">
+   <div class="st s1"><small>মোট আয়</small><b>৳${rev}</b></div>
+   <div class="st s3"><small>মোট লাভ</small><b>৳${profit}</b></div>
+   <div class="st s2"><small>ক্রেতা / ইউজার</small><b>${buyers} / ${A.users.length}</b></div>
+   <div class="st s4"><small>পেন্ডিং অর্ডার</small><b>${pend}</b></div>
+  </div>
+  <div class="box"><div class="row"><h3>🔑 পাসওয়ার্ড স্টক (মোট ${keys}টি)</h3><button class="btn lt sm" onclick="goTab('pw')">ম্যানেজ করুন</button></div>
+   <div class="chips">${poolList().map(p=>`<span class="chip ${p.keys.length?"":"low"}">${esc(p.label)} · ${p.keys.length}টি</span>`).join("")}</div>
+  </div>
+  <div class="box"><div class="row"><h3>🛒 সাম্প্রতিক ক্রেতা ও পাসওয়ার্ড</h3><button class="btn lt sm" onclick="goTab('ord')">সব অর্ডার</button></div>
+   <div class="sc-x"><table class="tbl"><tr><th>ইউজার</th><th>প্রোডাক্ট</th><th>পাসওয়ার্ড</th><th>৳</th><th>সময়</th></tr>
+   ${done.slice(0,15).map(o=>`<tr><td class="num">${esc(String(o.uid).slice(0,6))}</td><td>${esc(o.product)}<br><span class="mut">${esc(o.label||dayLabel(o.days))}</span></td><td><span class="key" onclick="cpy('${esc(o.key)}')">${esc(o.key||"-")}</span></td><td class="num">${o.price}</td><td class="mut">${fmt(o)}</td></tr>`).join("")||'<tr><td colspan=5 class="empty">এখনো কোনো বিক্রি নেই</td></tr>'}
+   </table></div></div>`;
+}
+window.goTab=t=>{tab=t;renderTabs();render()};
+
+/* ---------- password manager ---------- */
+const PRESET=[[1,"d"],[3,"d"],[7,"d"],[15,"d"],[1,"m"]];
+
+async function appendKeys(meta,newKeys){
+  const ref=doc(db,"keypool",pid(meta.days));
+  await runTransaction(db,async t=>{
+    const s=await t.get(ref);
+    const cur=s.exists()?(s.data().keys||[]):[];
+    t.set(ref,{days:meta.days,dv:meta.dv??null,du:meta.du??null,label:meta.label,keys:[...cur,...newKeys]});
+  });
+}
+async function removeKey(days,idx,expected){
+  const ref=doc(db,"keypool",pid(days));
+  return runTransaction(db,async t=>{
+    const s=await t.get(ref);if(!s.exists())return false;
+    const ks=[...(s.data().keys||[])];
+    if(ks[idx]!==expected)return false;
+    ks.splice(idx,1);t.update(ref,{keys:ks});return true;
+  });
+}
+function legacyKeys(){
+  const out=[];
+  A.products.forEach(p=>(p.plans||[]).forEach((x,i)=>{if(x.keys?.length)out.push({p,i,x})}));
+  return out;
+}
+function vPw(){
+  const pools=poolList(),legacy=legacyKeys(),lt=legacy.reduce((s,l)=>s+l.x.keys.length,0);
+  if(A.poolErr){$("#view").innerHTML=`<h2>🔑 পাসওয়ার্ড ম্যানেজার</h2><div class="box" style="border-color:#e5383b"><b style="color:#b42318">⚠️ keypool-এর অনুমতি নেই</b><div class="mut" style="margin-top:6px">Firebase Console → Firestore → Rules-এ <span class="key">keypool</span> কালেকশনে অ্যাডমিনের পড়া-লেখার অনুমতি যোগ করুন (যে শর্তে <span class="key">orders</span> অ্যাডমিনের জন্য খোলা আছে, একই শর্ত)। Publish করে পেজ রিফ্রেশ দিন।</div><textarea readonly style="margin-top:10px;min-height:90px">match /keypool/{id} {
+  allow read, write: if &lt;orders-এ যে অ্যাডমিন শর্ত আছে সেটাই&gt;;
+}</textarea></div>`;return}
+  $("#view").innerHTML=`<h2>🔑 পাসওয়ার্ড ম্যানেজার</h2>
+  <div class="mut" style="margin:-4px 2px 12px">প্রতিটি সময়ের বক্সে ইচ্ছামতো পাসওয়ার্ড রাখুন (প্রতি লাইনে একটি)। কেউ কিনলে ওই সময়ের বক্স থেকে ১টি পাসওয়ার্ড অটো দেওয়া হবে এবং এখান থেকে কমে যাবে।</div>
+  ${lt?`<div class="box" style="border-color:#e3b04b"><b>⚠️ প্রোডাক্টে পুরনো ${lt}টি পাসওয়ার্ড আছে</b><div class="mut">এগুলো পাসওয়ার্ড ম্যানেজারের সংশ্লিষ্ট বক্সে সরিয়ে আনতে পারেন।</div><button class="btn sm" id="mig" style="margin-top:8px">ম্যানেজারে সরিয়ে আনুন</button></div>`:""}
+  <div class="box"><h3>➕ নতুন সময়ের বক্স যোগ করুন</h3>
+   <div class="g3"><input id="n-v" type="number" step="any" min="0" placeholder="সংখ্যা"><select id="n-u"><option value="h">ঘণ্টা</option><option value="d" selected>দিন</option><option value="m">মাস</option></select><button class="btn" id="n-go">যোগ করুন</button></div></div>
+  ${pools.map(p=>`<div class="box" data-pool="${p.id}">
+   <div class="pbox-h"><div><b style="font-size:16px">${esc(p.label)}</b> <span class="chip ${p.keys.length?"":"low"}">স্টক ${p.keys.length}টি</span></div>
+   <button class="btn red sm" data-dp="${p.id}">🗑 বক্স মুছুন</button></div>
+   <label class="f">নতুন পাসওয়ার্ড যোগ করুন (প্রতি লাইনে একটি, যত খুশি)</label>
+   <textarea class="pk-ta" data-id="${p.id}" placeholder="password1&#10;password2&#10;password3" style="min-height:90px"></textarea>
+   <div class="row" style="margin-top:8px"><span class="mut pk-c" data-id="${p.id}">নতুন: 0টি</span><button class="btn sm" data-add="${p.id}">পাসওয়ার্ড যোগ করুন</button></div>
+   ${p.keys.length?`<div class="kl">${p.keys.map((k,i)=>`<div class="kr"><span class="kn">${i+1}</span><span class="kv" onclick="cpy(this.textContent)">${esc(k)}</span><button class="kx" data-rm="${p.id}|${i}" title="মুছুন">✕</button></div>`).join("")}</div>`:`<div class="mut" style="margin-top:10px">এই বক্সে কোনো পাসওয়ার্ড নেই</div>`}
+  </div>`).join("")}`;
+  const byId=id=>pools.find(p=>p.id==id);
+  $("#n-go").onclick=async()=>{
+    const v=+$("#n-v").value,u=$("#n-u").value;
+    if(!(v>0))return toast("সময়ের সংখ্যা সঠিক দিন");
+    const d=toDays(v,u);
+    if(pools.some(p=>p.days===d))return toast("এই সময়ের বক্স আগে থেকেই আছে");
+    try{await setDoc(doc(db,"keypool",pid(d)),{days:d,dv:v,du:u,label:v+" "+unitTxt[u],keys:[]});toast("বক্স যোগ হয়েছে ✓");reload()}catch(e){toast("ব্যর্থ: "+e.message)}
+  };
+  document.querySelectorAll(".pk-ta").forEach(t=>t.oninput=()=>{
+    const n=t.value.split("\n").filter(k=>k.trim()).length;
+    document.querySelector(`.pk-c[data-id="${t.dataset.id}"]`).textContent="নতুন: "+n+"টি";
+  });
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.add,p=byId(id);
+    const ta=document.querySelector(`.pk-ta[data-id="${id}"]`);
+    const ks=ta.value.split("\n").map(k=>k.trim()).filter(Boolean);
+    if(!ks.length)return toast("পাসওয়ার্ড লিখুন");
+    b.disabled=true;
+    try{await appendKeys(p,ks);toast(ks.length+"টি পাসওয়ার্ড যোগ হয়েছে ✓");reload()}catch(e){b.disabled=false;toast("ব্যর্থ: "+e.message)}
+  });
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{
+    const [id,i]=b.dataset.rm.split("|"),p=byId(id),k=p.keys[+i];
+    if(!confirm("এই পাসওয়ার্ডটি মুছবেন?\n"+k))return;
+    try{const ok=await removeKey(p.days,+i,k);toast(ok?"মুছে গেছে":"তালিকা বদলে গেছে, আবার চেষ্টা করুন");reload()}catch(e){toast("ব্যর্থ: "+e.message)}
+  });
+  document.querySelectorAll("[data-dp]").forEach(b=>b.onclick=async()=>{
+    const p=byId(b.dataset.dp);
+    if(!confirm(`"${p.label}" বক্স ও এর ${p.keys.length}টি পাসওয়ার্ড মুছে ফেলবেন?`))return;
+    try{await deleteDoc(doc(db,"keypool",p.id));toast("মুছে গেছে");reload()}catch(e){toast("ব্যর্থ: "+e.message)}
+  });
+  const mg=$("#mig");
+  if(mg)mg.onclick=async()=>{
+    mg.disabled=true;
+    try{
+      for(const {p,x} of legacy){
+        const meta={days:x.days,dv:x.dv??null,du:x.du??null,label:x.label||dayLabel(x.days)};
+        await appendKeys(meta,x.keys);
+      }
+      for(const p of [...new Set(legacy.map(l=>l.p))]){
+        const plans=(p.plans||[]).map(x=>({...x,keys:[]}));
+        await updateDoc(doc(db,"products",p.id),{plans});
+      }
+      toast("সরানো হয়েছে ✓");reload();
+    }catch(e){mg.disabled=false;toast("ব্যর্থ: "+e.message)}
+  };
+}
+
+/* ---------- products ---------- */
+let E=null;
+function vProd(){
+  $("#view").innerHTML=`<div class="row"><h2>প্রোডাক্ট ম্যানেজমেন্ট</h2><button class="btn" id="np">+ নতুন প্রোডাক্ট</button></div>
+  ${A.products.map(p=>`<div class="box"><div class="item"><div class="th">${p.img?`<img src="${esc(p.img)}" alt="">`:"🎮"}</div>
+   <div class="grow"><b>${esc(p.name)}</b> ${p.tag?`<span class="chip warn">${esc(p.tag)}</span>`:""}
+   <div class="chips">${(p.plans||[]).map((x,i)=>{const n=cnt(x.days),ok=n>0&&!x.off;return `<button class="chip ${ok?"":"low"}" style="border:0;cursor:pointer;${ok?"":"text-decoration:line-through"}" data-st="${p.id}|${i}" title="চাপ দিয়ে ইন/আউট করুন">${esc(lbl(x))} · ৳${x.price} · ${ok?"ইন স্টক ("+n+")":(x.off?"স্টক আউট (বন্ধ)":"স্টক আউট")}</button>`}).join("")}</div><div class="mut" style="font-size:11.5px;margin-top:4px">সময়ের উপর চাপ দিলে স্টক ইন/আউট হবে · স্টক সংখ্যা পাসওয়ার্ড ম্যানেজার থেকে আসছে</div></div></div>
+   <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn lt sm" data-e="${p.id}">✏️ এডিট</button><button class="btn red sm" data-d="${p.id}">🗑 ডিলিট</button></div></div>`).join("")||'<div class="empty">কোনো প্রোডাক্ট নেই</div>'}`;
+  $("#np").onclick=()=>editProd(null);
+  document.querySelectorAll("#view [data-e]").forEach(b=>b.onclick=()=>editProd(b.dataset.e));
+  document.querySelectorAll("#view [data-st]").forEach(b=>b.onclick=async()=>{const [pid_,i]=b.dataset.st.split("|"),pr=A.products.find(x=>x.id==pid_);if(!pr)return;const plans=JSON.parse(JSON.stringify(pr.plans||[]));const pl=plans[+i];if(!pl)return;if(pl.off&&!cnt(pl.days))return toast("পাসওয়ার্ড ম্যানেজারে এই সময়ের পাসওয়ার্ড নেই, আগে পাসওয়ার্ড যোগ করুন");pl.off=!pl.off;try{await updateDoc(doc(db,"products",pid_),{plans});toast(pl.off?"স্টক আউট করা হয়েছে":"ইন স্টক করা হয়েছে ✓");reload()}catch(e){toast("ব্যর্থ: "+e.message)}});
+  document.querySelectorAll("#view [data-d]").forEach(b=>b.onclick=async()=>{if(confirm("প্রোডাক্টটি ডিলিট করবেন?")){await deleteDoc(doc(db,"products",b.dataset.d));toast("ডিলিট হয়েছে");reload()}});
+}
+function editProd(id){
+  const p=A.products.find(x=>x.id==id);
+  E=p?{id:p.id,name:p.name||"",img:p.img||"",tag:p.tag||"",order:p.order||0,plans:(p.plans||[]).map(x=>({dv:x.dv??(x.days<1?Math.round(x.days*24):x.days),du:x.du||(x.days<1?"h":"d"),price:x.price,cost:x.cost||0,off:!!x.off,legacy:x.keys||[]}))}
+   :{id:null,name:"",img:"",tag:"",order:A.products.length+1,plans:[]};
+  drawEditor();
+}
+function stockInfo(dv,du){
+  const d=toDays(+dv||0,du);const n=d>0?cnt(d):0;
+  return `🔑 পাসওয়ার্ড ম্যানেজার স্টক: <b>${n}টি</b> ${n?"(অটো কানেক্টেড)":"· ম্যানেজারে এই সময়ের পাসওয়ার্ড দিন"}`;
+}
+function drawEditor(){
+  openSheet(`<h2>${E.id?"প্রোডাক্ট এডিট":"নতুন প্রোডাক্ট"}</h2>
+  <label class="f">প্রোডাক্টের নাম</label><input id="e-name" value="${esc(E.name)}" placeholder="যেমন: Deep Client">
+  <label class="f">ছবির URL</label><input id="e-img" value="${esc(E.img)}" placeholder="https://...">
+  <div class="g2"><div><label class="f">ট্যাগ (ঐচ্ছিক, যেমন HOT)</label><input id="e-tag" value="${esc(E.tag)}"></div><div><label class="f">সাজানোর ক্রম</label><input id="e-ord" type="number" value="${E.order}"></div></div>
+  <h3 style="margin-top:16px">প্ল্যান</h3>
+  <div class="mut">সময় সিলেক্ট করলেই পাসওয়ার্ড ম্যানেজারের একই সময়ের বক্সের সাথে অটো কানেক্ট হবে। এখানে পাসওয়ার্ড দেওয়া লাগবে না।</div>
+  <div class="chips" id="presets">${PRESET.map((x,i)=>`<button class="chip warn" style="border:0;cursor:pointer" data-p="${i}">+ ${x[0]} ${unitTxt[x[1]]}</button>`).join("")}<button class="chip gray" style="border:0;cursor:pointer" data-p="c">+ কাস্টম</button></div>
+  <div id="plans">${E.plans.map((x,i)=>`<div class="prow">
+   <div class="g3"><input class="dv" type="number" step="any" min="0" value="${x.dv}" placeholder="সংখ্যা"><select class="du">${["h","d","m"].map(u=>`<option value="${u}" ${x.du==u?"selected":""}>${unitTxt[u]}</option>`).join("")}</select><input class="pp" type="number" min="0" value="${x.price}" placeholder="দাম ৳"></div>
+   <div class="g2" style="margin-top:8px;align-items:center"><input class="cs" type="number" min="0" value="${x.cost||""}" placeholder="কেনা দাম (লাভের হিসাবে)"><label class="sw"><input type="checkbox" class="off" ${x.off?"checked":""}> স্টক আউট রাখুন</label></div>
+   <div class="row" style="margin-top:8px"><span class="mut si">${stockInfo(x.dv,x.du)}</span><button class="btn red sm" data-x="${i}">প্ল্যান মুছুন</button></div></div>`).join("")}</div>
+  <div class="row" style="margin-top:14px"><button class="btn lt" id="e-c">বাতিল</button><button class="btn" id="e-s">সেভ করুন</button></div>`);
+  document.querySelectorAll("#presets [data-p]").forEach(b=>b.onclick=()=>{collect();const k=b.dataset.p;E.plans.push(k=="c"?{dv:1,du:"d",price:0,cost:0,off:false,legacy:[]}:{dv:PRESET[k][0],du:PRESET[k][1],price:0,cost:0,off:false,legacy:[]});drawEditor()});
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{collect();E.plans.splice(+b.dataset.x,1);drawEditor()});
+  document.querySelectorAll("#plans .prow").forEach(r=>{
+    const up=()=>{r.querySelector(".si").innerHTML=stockInfo(r.querySelector(".dv").value,r.querySelector(".du").value)};
+    r.querySelector(".dv").oninput=up;r.querySelector(".du").onchange=up;
+  });
+  $("#e-c").onclick=closeSheet;$("#e-s").onclick=saveProd;
+}
+function collect(){
+  E.name=$("#e-name").value;E.img=$("#e-img").value;E.tag=$("#e-tag").value;E.order=+$("#e-ord").value||0;
+  const old=E.plans;
+  E.plans=[...document.querySelectorAll("#plans .prow")].map((r,i)=>({dv:+r.querySelector(".dv").value,du:r.querySelector(".du").value,price:+r.querySelector(".pp").value,cost:+r.querySelector(".cs").value||0,off:r.querySelector(".off").checked,legacy:old[i]?.legacy||[]}));
+}
+async function saveProd(){
+  collect();
+  if(!E.name.trim())return toast("প্রোডাক্টের নাম দিন");
+  const seen=new Set();
+  const plans=[];
+  for(const x of E.plans){
+    if(!(x.dv>0))return toast("প্ল্যানের সময় সঠিক দিন");
+    const days=toDays(x.dv,x.du);
+    if(seen.has(days))return toast("একই সময়ের দুটি প্ল্যান আছে");seen.add(days);
+    plans.push({days,label:x.dv+" "+unitTxt[x.du],dv:x.dv,du:x.du,price:x.price||0,cost:x.cost||0,off:x.off,keys:x.legacy||[],stock:cnt(days)});
+  }
+  plans.sort((a,b)=>a.days-b.days);
+  const data={name:E.name.trim(),img:E.img.trim(),tag:E.tag.trim(),order:E.order,plans};
+  try{E.id?await setDoc(doc(db,"products",E.id),data,{merge:true}):await addDoc(collection(db,"products"),data);closeSheet();toast("সেভ হয়েছে ✓");reload()}catch(e){toast("ব্যর্থ: "+e.message)}
+}
+
+/* ---------- orders ---------- */
+function vOrd(){
+  const list=A.orders.filter(o=>(of=="all"||o.status==of)&&(!oq||(o.orderId||"").toLowerCase().includes(oq.toLowerCase())||(o.uid||"").includes(oq)));
+  $("#view").innerHTML=`<h2>অর্ডার</h2>
+  <div class="row" style="margin-bottom:10px"><div class="chips" style="margin:0">${[["all","সব"],["pending","পেন্ডিং"],["completed","সম্পন্ন"],["rejected","বাতিল"]].map(x=>`<button class="chip ${of==x[0]?"":"gray"}" style="border:0;cursor:pointer" data-f="${x[0]}">${x[1]}</button>`).join("")}</div>
+  <input id="oq" placeholder="অর্ডার আইডি / ইউজার আইডি খুঁজুন" value="${esc(oq)}" style="max-width:300px"></div>
+  ${list.map(o=>{const s=stName[o.status]||[o.status,"gray"];return `<div class="box"><div class="row"><b>${esc(o.product)} · ${esc(o.label||dayLabel(o.days))}</b><b class="num" style="color:var(--teal)">৳${o.price}</b></div>
+   <div class="row" style="margin-top:6px"><span class="mut">আইডি: <span class="num">${esc(o.orderId)}</span> <button class="chip gray" style="border:0;cursor:pointer" onclick="cpy('${esc(o.orderId)}')">কপি</button></span><span class="chip ${s[1]}">${s[0]}</span></div>
+   <div class="mut" style="margin-top:4px">${mName[o.method]||o.method} · ইউজার <span class="num">${esc(o.uid)}</span> · ${fmt(o)}</div>
+   ${o.key?`<div style="margin-top:6px"><span class="key" onclick="cpy('${esc(o.key)}')">${esc(o.key)}</span></div>`:""}
+   ${o.status=="pending"?`<div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn sm" data-a="${o.id}">✅ অ্যাপ্রুভ</button><button class="btn red sm" data-r="${o.id}">❌ বাতিল</button></div>`:""}</div>`}).join("")||'<div class="empty">কোনো অর্ডার নেই</div>'}`;
+  document.querySelectorAll("#view [data-f]").forEach(b=>b.onclick=()=>{of=b.dataset.f;vOrd()});
+  $("#oq").onchange=e=>{oq=e.target.value.trim();vOrd()};
+  document.querySelectorAll("#view [data-a]").forEach(b=>b.onclick=()=>approve(A.orders.find(o=>o.id==b.dataset.a)));
+  document.querySelectorAll("#view [data-r]").forEach(b=>b.onclick=async()=>{if(confirm("অর্ডারটি বাতিল করবেন?")){await updateDoc(doc(db,"orders",b.dataset.r),{status:"rejected"});toast("বাতিল হয়েছে");reload()}});
+}
+async function approve(o){
+  try{
+    /* পাসওয়ার্ড ম্যানেজারের ওই সময়ের বক্স থেকে প্রথম পাসওয়ার্ডটি নিয়ে সেখান থেকে মুছে ফেলা হয় */
+    const ref=doc(db,"keypool",pid(o.days));
+    let key=await runTransaction(db,async t=>{
+      const s=await t.get(ref);if(!s.exists())return null;
+      const ks=[...(s.data().keys||[])];if(!ks.length)return null;
+      const k=ks.shift();t.update(ref,{keys:ks});return k});
+    if(!key){key=(prompt("পাসওয়ার্ড ম্যানেজারে এই সময়ের স্টক নেই। নিজে পাসওয়ার্ড লিখুন:")||"").trim();if(!key)return toast("পাসওয়ার্ড ছাড়া অ্যাপ্রুভ হয়নি")}
+    await updateDoc(doc(db,"orders",o.id),{status:"completed",key});
+    toast("অ্যাপ্রুভ হয়েছে ✓");reload();
+  }catch(e){toast("ব্যর্থ: "+e.message)}
+}
+
+/* ---------- users ---------- */
+function vUsr(){
+  const list=A.users.filter(u=>!uq||u.id.includes(uq)).sort((a,b)=>(b.balance||0)-(a.balance||0));
+  $("#view").innerHTML=`<h2>ইউজার ও ওয়ালেট</h2>
+  <div class="box"><h3>ব্যালেন্স যোগ করুন</h3><div class="g3"><input id="u-id" placeholder="ইউজার আইডি" style="grid-column:span 2"><input id="u-amt" type="number" placeholder="টাকা (+/-)"></div><button class="btn" id="u-go" style="margin-top:10px;width:100%">ব্যালেন্স আপডেট</button><div class="mut" style="margin-top:6px">ইউজার আইডি ইউজারের "অর্ডার" পেজে দেখা যায়।</div></div>
+  <input id="uq" placeholder="ইউজার আইডি খুঁজুন" value="${esc(uq)}" style="margin-bottom:12px">
+  ${list.map(u=>`<div class="box row"><div><span class="num" style="word-break:break-all">${esc(u.id)}</span> <button class="chip gray" style="border:0;cursor:pointer" onclick="cpy('${esc(u.id)}')">কপি</button><div class="mut">ব্যালেন্স: <b class="num" style="color:var(--teal)">৳${u.balance||0}</b></div></div><button class="btn lt sm" data-b="${esc(u.id)}">+ ব্যালেন্স</button></div>`).join("")||'<div class="empty">কোনো ইউজার নেই</div>'}`;
+  $("#uq").onchange=e=>{uq=e.target.value.trim();vUsr()};
+  const upd=async(id,n)=>{if(!id||!n)return toast("আইডি ও টাকা দিন");try{const r=doc(db,"users",id);if(!(await getDoc(r)).exists())return toast("এই আইডিতে কোনো ইউজার নেই, আইডি আবার চেক করুন");await updateDoc(r,{balance:increment(n)});toast("আপডেট হয়েছে ✓");reload()}catch(e){toast("ব্যর্থ: "+e.message)}};
+  $("#u-go").onclick=()=>upd($("#u-id").value.trim(),+$("#u-amt").value);
+  document.querySelectorAll("#view [data-b]").forEach(b=>b.onclick=()=>{const n=+prompt("কত টাকা যোগ করবেন? (কাটতে মাইনাস দিন)");if(n)upd(b.dataset.b,n)});
+}
+
+/* ---------- banners ---------- */
+function vBan(){
+  $("#view").innerHTML=`<div class="row"><h2>ব্যানার স্লাইডার</h2><button class="btn" id="nb">+ নতুন ব্যানার</button></div>
+  ${A.banners.map(b=>`<div class="box"><div class="item"><div class="bnp">${b.img?`<img src="${esc(b.img)}" alt="">`:esc(b.title||"ব্যানার")}</div>
+   <div class="grow"><b>${esc(b.title||"(শিরোনাম নেই)")}</b> <span class="chip ${b.off?"low":""}">${b.off?"বন্ধ":"চলছে"}</span><div class="mut">${esc(b.sub||"")}</div>
+   <div class="mut" style="word-break:break-all">🔗 ${b.link?esc(b.link):"লিংক নেই (ক্লিক করলে কিছু হবে না)"}</div></div></div>
+   <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn lt sm" data-e="${b.id}">✏️ এডিট</button><button class="btn red sm" data-d="${b.id}">🗑 ডিলিট</button></div></div>`).join("")||'<div class="empty">কোনো ব্যানার নেই</div>'}`;
+  $("#nb").onclick=()=>editBan(null);
+  document.querySelectorAll("#view [data-e]").forEach(b=>b.onclick=()=>editBan(b.dataset.e));
+  document.querySelectorAll("#view [data-d]").forEach(b=>b.onclick=async()=>{if(confirm("ব্যানার ডিলিট করবেন?")){await deleteDoc(doc(db,"banners",b.dataset.d));toast("ডিলিট হয়েছে");reload()}});
+}
+function editBan(id){
+  const b=A.banners.find(x=>x.id==id)||{img:"",title:"",sub:"",link:"",order:A.banners.length+1,off:false};
+  openSheet(`<h2>${id?"ব্যানার এডিট":"নতুন ব্যানার"}</h2>
+  <label class="f">ব্যানার ছবির URL (অ্যানিমেটেড GIF/ছবি)</label><input id="b-img" value="${esc(b.img)}" placeholder="https://...">
+  <label class="f">শিরোনাম</label><input id="b-t" value="${esc(b.title)}">
+  <label class="f">ছোট লেখা</label><input id="b-s" value="${esc(b.sub)}">
+  <label class="f">ক্লিক করলে যে লিংক খুলবে (YouTube, Telegram, যেকোনো)</label><textarea id="b-l" style="font-family:inherit" placeholder="https://youtube.com/...">${esc(b.link)}</textarea>
+  <div class="g2" style="align-items:end"><div><label class="f">ক্রম</label><input id="b-o" type="number" value="${b.order||0}"></div><label class="sw" style="padding-bottom:10px"><input type="checkbox" id="b-off" ${b.off?"checked":""}> ব্যানার বন্ধ রাখুন</label></div>
+  <div class="row" style="margin-top:14px"><button class="btn lt" onclick="document.getElementById('sheet').classList.remove('on')">বাতিল</button><button class="btn" id="b-s2">সেভ করুন</button></div>`);
+  $("#b-s2").onclick=async()=>{
+    const l=$("#b-l").value.trim();if(l&&!/^https?:\/\//i.test(l))return toast("লিংক http:// বা https:// দিয়ে শুরু করুন");
+    const data={img:$("#b-img").value.trim(),title:$("#b-t").value.trim(),sub:$("#b-s").value.trim(),link:l,order:+$("#b-o").value||0,off:$("#b-off").checked};
+    try{id?await setDoc(doc(db,"banners",id),data,{merge:true}):await addDoc(collection(db,"banners"),data);closeSheet();toast("সেভ হয়েছে ✓");reload()}catch(e){toast("ব্যর্থ: "+e.message)}};
+}
+
+/* ---------- settings ---------- */
+function vSet(){
+  const s=A.settings,pl=s.payLinks||{},pe=s.payEnabled||{};
+  $("#view").innerHTML=`<h2>সেটিংস</h2>
+  <div class="box"><h3>ওয়েবসাইট</h3>
+   <label class="f">সাইটের নাম (ইউজার প্যানেলে দেখাবে)</label><input id="s-n" value="${esc(s.name||"Panel Galaxy Store")}">
+   <label class="f">লোগো URL (ঐচ্ছিক)</label><input id="s-l" value="${esc(s.logo||"")}" placeholder="https://...">
+   <label class="f">সাপোর্ট WhatsApp (নাম্বার যেমন 8801XXXXXXXXX অথবা পুরো লিংক)</label><input id="s-w" value="${esc(s.whatsapp||"")}"></div>
+  <div class="box"><h3>পেমেন্ট মেথড</h3><div class="mut">প্রতিটির পেমেন্ট ওয়েবসাইটের URL এখানে দিন। URL বদলালেই ইউজার প্যানেলে নতুন পেমেন্ট সাইট চালু হবে। অন/অফ করে মেথড দেখানো বা লুকানো যায়।</div>
+   <label class="sw" style="margin-top:12px"><input type="checkbox" id="pe-wallet" ${pe.wallet===false?"":"checked"}> ওয়ালেট চালু</label>
+   ${["bkash","nagad","rocket"].map(m=>`<div style="margin-top:12px"><label class="sw"><input type="checkbox" id="pe-${m}" ${pe[m]===false?"":"checked"}> ${mName[m]} চালু</label><input id="pl-${m}" value="${esc(pl[m]||"")}" placeholder="${mName[m]} পেমেন্ট সাইটের URL" style="margin-top:6px"></div>`).join("")}</div>
+  <button class="btn" id="s-go" style="width:100%;padding:13px">সেভ করুন</button>`;
+  $("#s-go").onclick=async()=>{
+    const payLinks={},payEnabled={wallet:$("#pe-wallet").checked};
+    for(const m of ["bkash","nagad","rocket"]){const v=$("#pl-"+m).value.trim();if(v&&!/^https?:\/\//i.test(v))return toast(mName[m]+" URL সঠিক নয়");payLinks[m]=v;payEnabled[m]=$("#pe-"+m).checked}
+    try{await setDoc(doc(db,"settings","site"),{name:$("#s-n").value.trim()||"Panel Galaxy Store",logo:$("#s-l").value.trim(),whatsapp:$("#s-w").value.trim(),payLinks,payEnabled},{merge:true});toast("সেভ হয়েছে ✓");reload()}catch(e){toast("ব্যর্থ: "+e.message)}};
+}
+</script>
+</body>
+</html>
